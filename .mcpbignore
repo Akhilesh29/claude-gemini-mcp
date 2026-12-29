@@ -1,0 +1,7 @@
+.env
+.env.*
+.gitignore
+.git/
+*.mcpb
+*.zip
+README.md

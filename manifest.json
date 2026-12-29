@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "gemini",
+  "display_name": "Gemini",
+  "version": "1.0.0",
+  "description": "Ask Google Gemini questions from Claude, using your own Gemini API key.",
+  "author": { "name": "Gemini MCP" },
+  "server": {
+    "type": "node",
+    "entry_point": "server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server.js"],
+      "env": {
+        "GEMINI_API_KEY": "${user_config.api_key}",
+        "GEMINI_MODEL": "${user_config.model}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "ask_gemini", "description": "Send a prompt to Google Gemini and return its answer" },
+    { "name": "list_gemini_models", "description": "List the Gemini models your key can use" }
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Gemini API key",
+      "description": "Get one at https://aistudio.google.com/apikey",
+      "sensitive": true,
+      "required": true
+    },
+    "model": {
+      "type": "string",
+      "title": "Gemini model",
+      "description": "Leave as is unless you get a model error",
+      "default": "gemini-flash-latest",
+      "required": false
+    }
+  },
+  "compatibility": { "platforms": ["darwin", "win32"], "runtimes": { "node": ">=20.12.0" } }
+}
